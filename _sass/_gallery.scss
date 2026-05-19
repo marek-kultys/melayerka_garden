@@ -1,0 +1,56 @@
+.gallery {
+    padding: $section-pad 0;
+    background-color: $bg-alt;
+
+    h2 {
+        @extend %section-heading;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        color: $green-deep;
+        margin-bottom: 0.75rem;
+    }
+}
+
+.gallery-intro {
+    margin-bottom: 3rem;
+    color: $text-light;
+    font-style: italic;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 260px 260px;
+    gap: 1rem;
+}
+
+// Each item gets a slightly different gradient for visual variety
+.photo-item {
+    &:nth-child(1) {
+        grid-row: span 2;
+    }
+
+    &:nth-child(2) {
+        background: linear-gradient(160deg, $green-mid 0%, $green-primary 50%, $shadow-deep 100%);
+    }
+
+    &:nth-child(3) {
+        background: linear-gradient(200deg, $green-sage 0%, $green-mid 40%, $green-primary 100%);
+    }
+
+    &:nth-child(4) {
+        grid-column: span 2;
+        background: linear-gradient(125deg, $green-primary 0%, $green-deep 45%, $green-mid 80%, $green-pale 100%);
+    }
+}
+
+@include mobile {
+    .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px;
+
+        .photo-item {
+            &:nth-child(1) { grid-row: span 1; }
+            &:nth-child(4) { grid-column: span 1; }
+        }
+    }
+}

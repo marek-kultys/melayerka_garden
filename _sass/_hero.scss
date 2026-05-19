@@ -1,0 +1,87 @@
+.hero {
+    min-height: 90vh;
+    background-color: $green-deep;
+    background-image:
+        radial-gradient(ellipse at 30% 70%, rgba(95, 135, 80, 0.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(26, 46, 20, 0.7) 0%, transparent 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $section-pad $gutter;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            radial-gradient(circle at 15% 85%, rgba(95, 135, 80, 0.12) 0%, transparent 40%),
+            radial-gradient(circle at 85% 15%, rgba(42, 66, 32, 0.25) 0%, transparent 40%);
+        pointer-events: none;
+    }
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.hero-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $green-sage;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    @extend %section-heading;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    color: $text-on-dark;
+    margin-bottom: 1.5rem;
+}
+
+.hero-tagline {
+    font-size: 1.0625rem;
+    color: $green-pale;
+    line-height: 1.75;
+    margin-bottom: 2.75rem;
+    font-weight: 300;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.875rem 2.25rem;
+    background-color: transparent;
+    border: 1.5px solid $green-sage;
+    color: $green-sage;
+    text-decoration: none;
+    font-family: $font;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background-color 0.25s, color 0.25s;
+
+    &:hover {
+        background-color: $green-sage;
+        color: $green-deep;
+    }
+}
+
+@include mobile {
+    .hero {
+        min-height: 80vh;
+        text-align: left;
+        justify-content: flex-start;
+        padding: 3.5rem 1.5rem;
+    }
+
+    .hero h1 br,
+    .hero-tagline br {
+        display: none;
+    }
+}

@@ -1,0 +1,42 @@
+.approach {
+    padding: $section-pad 0;
+    background-color: $green-faint;
+}
+
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+}
+
+.focus-item {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 1.75rem;
+    border-top: 2px solid $green-pale;
+
+    h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: $green-primary;
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.01em;
+    }
+
+    p {
+        font-size: 0.9375rem;
+        color: $text-mid;
+        line-height: 1.8;
+    }
+}
+
+@include tablet {
+    .focus-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@include mobile {
+    .focus-grid {
+        grid-template-columns: 1fr;
+    }
+}

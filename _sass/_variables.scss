@@ -1,0 +1,38 @@
+// Colour palette — muted, rich, warm-based greens
+// Inspired by the old Masters of Italy and the Netherlands:
+// broken tones, earthy warmth, nothing electric.
+
+$shadow-deep:     #1a2e14;
+$green-deep:      #2a4220;
+$green-primary:   #3d6332;
+$green-mid:       #5f8750;
+$green-sage:      #89a97a;
+$green-pale:      #b5cba4;
+$green-faint:     #d6e5ca;
+
+$bg:              #f0ebe0;   // warm linen / aged canvas
+$bg-alt:          #e6dfd0;
+$earth:           #7a6040;
+$earth-light:     #a08860;
+
+$text:            #1c1c14;
+$text-mid:        #3a3628;
+$text-light:      #6e6850;
+$text-on-dark:    #d8e4ce;
+
+// Typography
+$font:            'Nunito', sans-serif;
+
+// Layout
+$container-max:   1100px;
+$gutter:          2rem;
+$section-pad:     7rem;
+$section-pad-sm:  4rem;
+
+// Breakpoints
+$bp-tablet:       900px;
+$bp-mobile:       640px;
+
+// Responsive mixins
+@mixin tablet { @media (max-width: #{$bp-tablet}) { @content; } }
+@mixin mobile  { @media (max-width: #{$bp-mobile}) { @content; } }

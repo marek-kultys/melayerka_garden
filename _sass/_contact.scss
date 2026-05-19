@@ -1,0 +1,65 @@
+.contact {
+    padding: $section-pad 0;
+    background-color: $green-deep;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.contact-text {
+    h2 {
+        @extend %section-heading;
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        color: $text-on-dark;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        color: $green-pale;
+        line-height: 1.85;
+        font-size: 1.0625rem;
+    }
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.contact-label {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $green-sage;
+    font-weight: 700;
+}
+
+.contact-value {
+    font-size: 1.0625rem;
+    color: $text-on-dark;
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+
+    &:is(a):hover {
+        color: $green-pale;
+    }
+}
+
+@include tablet {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}

@@ -1,0 +1,79 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: $text;
+    background-color: $bg;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: $container-max;
+    margin: 0 auto;
+    padding: 0 $gutter;
+}
+
+// Shared italic-light heading style used across sections
+%section-heading {
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+// Centred section header block
+.section-header {
+    max-width: 640px;
+    margin: 0 auto 4rem;
+    text-align: center;
+
+    h2 {
+        @extend %section-heading;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        color: $green-deep;
+        margin-bottom: 1rem;
+    }
+}
+
+.section-intro {
+    color: $text-mid;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+}
+
+// Shared gradient photo placeholder (overridden per-instance as needed)
+.photo-placeholder {
+    background: linear-gradient(
+        145deg,
+        $green-deep   0%,
+        $green-primary 35%,
+        $green-mid    65%,
+        $green-sage   100%
+    );
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.06) 0%,
+            transparent 50%,
+            rgba(0, 0, 0, 0.08) 100%
+        );
+        pointer-events: none;
+    }
+}

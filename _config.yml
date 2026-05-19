@@ -1,0 +1,15 @@
+title: "Mela Yerka Garden"
+description: "Gardens conceived as living, sustainable compositions. Designed with an artist's eye for colour, scale, texture, and harmonious progression through the seasons."
+baseurl: ""    # set to /gardens when deployed under melayerka.com
+url: "https://melayerka.com"
+
+sass:
+  style: compressed
+  silence_deprecations:
+    - import
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - PLANNING.md
